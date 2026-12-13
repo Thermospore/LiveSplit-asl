@@ -1366,8 +1366,8 @@ split {
 }
 
 isLoading {
-	return (vars.IsOG && vars.USE_OLD_LRT_FOR_OG) ?
-	(
+	return (vars.IsOG && vars.USE_OLD_LRT_FOR_OG) ? (
+		// Old load removal code
 		current.GameState == vars.GS_GAME && (
 		current.GameOver == vars.GO_DOOR || current.GameOver == vars.GO_NEWLEVEL ||
 		!current.IsMapLoaded)
