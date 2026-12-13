@@ -42,7 +42,7 @@ state("Croc2", "OG-EU") {
 	int CurSaveSlotIdx      : 0x2292EC;
 }
 
-state("croc2", "HD-STEAM")
+state("croc2", "HD-STEAM-LAUNCH")
 {
 	int GameState           : 0xB5D5E8; 
 	int CrocX               : 0xBC7CE8, 0x4C;
@@ -79,7 +79,31 @@ state("croc2", "HD-STEAM")
 	int GemCounter          : 0xBC4DAC;
 }
 
-// GameState address is -0x3000; the rest are -0x2D00 (relative to Steam)
+state("croc2", "HD-STEAM-PATCH")
+{
+	int GameState           : 0xB7B628; 
+	int CrocX               : 0xBE67C8, 0x4C;
+	int CrocY               : 0xBE67C8, 0x50;
+	int CrocZ               : 0xBE67C8, 0x54;
+	uint GameFrame          : 0xBE71DC;
+	int CurTribe            : 0xBE72B4;
+	int CurLevel            : 0xBE72B8;
+	int CurMap              : 0xBE72BC;
+	int CurType             : 0xBE72C0;
+	bool DebugMode          : 0xBACBB8;
+	int GameOver            : 0xBAF810;
+	int NewGameState        : 0xBAF81C;
+	long CurrentMap         : 0xBAF850;
+	int NewTribe            : 0xBC85E4;
+	int NewLevel            : 0xBC85E8;
+	int NewMap              : 0xBC85EC;
+	int NewType             : 0xBC85F0;
+	int Inputs              : 0xBE3634;
+	int ExtraCount          : 0xBE374C;
+	int GemCounter          : 0xBE388C;
+}
+
+// GameState address is -0x3000; the rest are -0x2D00 (relative to HD-STEAM-LAUNCH)
 state("croc2", "HD-GOG")
 {
 	int GameState           : 0xB5A5E8;
@@ -517,7 +541,7 @@ init {
 			break;
 
 		case 0xC80000:
-			version = "HD-STEAM";
+			version = "HD-STEAM-LAUNCH";
 			vars.IsOG = false;
 
 			vars.AddrSaveSlot        = baseAddr + 0xBA9878;
@@ -530,6 +554,19 @@ init {
 			vars.AddrCurMap          = baseAddr + 0xBC87DC;
 			vars.AddrCurType         = baseAddr + 0xBC87E0;
 			vars.PtrToFirstStrat = new DeepPointer(baseAddr + 0xBC7D20, 0);
+			break;
+
+		case 0xCA1000:
+			version = "HD-STEAM-PATCH";
+			vars.IsOG = false;
+
+			vars.AddrSaveSlot        = baseAddr + 0xBC8358;
+			vars.AddrIntrosTriggered = baseAddr + 0xBE71A8;
+			vars.AddrCurTribe        = baseAddr + 0xBE72B4;
+			vars.AddrCurLevel        = baseAddr + 0xBE72B8;
+			vars.AddrCurMap          = baseAddr + 0xBE72BC;
+			vars.AddrCurType         = baseAddr + 0xBE72C0;
+			vars.PtrToFirstStrat = new DeepPointer(baseAddr + 0xBE6800, 0);
 			break;
 
 		case 0xC43000:
